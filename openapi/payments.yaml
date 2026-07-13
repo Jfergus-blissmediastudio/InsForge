@@ -2889,6 +2889,9 @@ components:
           type: string
           format: email
           nullable: true
+        allowPromotionCodes:
+          type: boolean
+          description: Enables the promotion code field on the hosted Stripe Checkout page.
         metadata:
           $ref: '#/components/schemas/Metadata'
         idempotencyKey:

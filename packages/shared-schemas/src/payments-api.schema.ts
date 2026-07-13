@@ -399,6 +399,7 @@ const createCheckoutSessionFields = {
   cancelUrl: z.string().trim().url('Cancel URL must be a valid URL'),
   subject: billingSubjectSchema.optional(),
   customerEmail: z.string().trim().email().nullable().optional(),
+  allowPromotionCodes: z.boolean().optional(),
   metadata: z.record(z.string()).optional(),
   idempotencyKey: stripeIdempotencyKeySchema.optional(),
 };

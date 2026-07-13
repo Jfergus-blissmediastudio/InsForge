@@ -147,6 +147,9 @@ export class StripeCheckoutService {
           customerEmail: customerId ? null : input.customerEmail,
           ...(customerCreation ? { customerCreation } : {}),
           clientReferenceId: checkoutRecord.id,
+          ...(input.allowPromotionCodes !== undefined
+            ? { allowPromotionCodes: input.allowPromotionCodes }
+            : {}),
           metadata: providerMetadata,
           idempotencyKey: buildStripeIdempotencyKey(
             input.environment,

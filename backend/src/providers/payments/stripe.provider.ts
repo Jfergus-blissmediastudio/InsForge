@@ -196,6 +196,10 @@ export class StripeProvider {
       params.client_reference_id = input.clientReferenceId;
     }
 
+    if (input.allowPromotionCodes !== undefined) {
+      params.allow_promotion_codes = input.allowPromotionCodes;
+    }
+
     if (input.metadata !== undefined) {
       if (input.mode === 'subscription') {
         params.subscription_data = { metadata: input.metadata };

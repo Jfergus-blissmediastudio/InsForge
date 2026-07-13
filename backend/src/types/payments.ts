@@ -140,6 +140,7 @@ export interface StripeCheckoutSessionCreateInput {
   customerEmail?: string | null;
   customerCreation?: StripeCheckoutCustomerCreation;
   clientReferenceId?: string | null;
+  allowPromotionCodes?: boolean;
   metadata?: Record<string, string>;
   idempotencyKey?: string;
 }

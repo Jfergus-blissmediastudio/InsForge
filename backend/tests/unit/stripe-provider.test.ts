@@ -390,6 +390,44 @@ describe('StripeProvider', () => {
     });
   });
 
+  it('enables the Stripe promotion code field when allowPromotionCodes is set', async () => {
+    const client = {
+      accounts: { retrieveCurrent: vi.fn() },
+      products: { list: vi.fn() },
+      prices: { list: vi.fn() },
+      customers: { create: vi.fn() },
+      checkout: {
+        sessions: {
+          create: vi.fn().mockResolvedValue({
+            id: 'cs_test_123',
+            object: 'checkout.session',
+            url: 'https://checkout.stripe.com/c/pay/cs_test_123',
+          }),
+        },
+      },
+      webhooks: { constructEvent: vi.fn() },
+    } as unknown as StripeClient;
+    const provider = new StripeProvider(TEST_STRIPE_SECRET_KEY, 'test', client);
+
+    await provider.createCheckoutSession({
+      mode: 'subscription',
+      lineItems: [{ priceId: 'price_123', quantity: 1 }],
+      successUrl: 'https://example.com/success',
+      cancelUrl: 'https://example.com/cancel',
+      customerId: 'cus_123',
+      allowPromotionCodes: true,
+    });
+
+    expect(client.checkout.sessions.create).toHaveBeenCalledWith({
+      mode: 'subscription',
+      line_items: [{ price: 'price_123', quantity: 1 }],
+      success_url: 'https://example.com/success',
+      cancel_url: 'https://example.com/cancel',
+      customer: 'cus_123',
+      allow_promotion_codes: true,
+    });
+  });
+
   it('requests Customer creation for identified one-time Checkout Sessions', async () => {
     const client = {
       accounts: { retrieveCurrent: vi.fn() },
